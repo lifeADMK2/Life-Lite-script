@@ -1,3 +1,32 @@
+local StarterGui = game:GetService("StarterGui")
+
+local callback = Instance.new("BindableFunction")
+
+callback.OnInvoke = function(button)
+    if button == "Yes" then
+        print("Đã xác nhận reset setting")
+        -- Gọi hàm reset tại đây
+    elseif button == "Close" then
+        print("Đã hủy")
+    end
+end
+
+repeat
+    local success = pcall(function()
+        StarterGui:SetCore("SendNotification", {
+            Title = "Life Lite Hub",
+            Text = "Reset Setting ?",
+            Duration = 10,
+            Button1 = "Yes",
+            Button2 = "Close",
+            Callback = callback
+        })
+    end)
+
+    if success then break end
+    task.wait(0.5)
+until false
+
 local args = {
     "Pirates"
 }
