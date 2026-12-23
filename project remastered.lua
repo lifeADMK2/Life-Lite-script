@@ -1,5 +1,5 @@
 local args = {
-    Team
+    "Pirates"
 }
 game:GetService("ReplicatedStorage"):WaitForChild("Remotes"):WaitForChild("TeamChosen"):FireServer(unpack(args))
 
